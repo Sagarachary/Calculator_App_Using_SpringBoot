@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .calculator {
+            display: inline-block;
+            text-align: left;
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            width: 320px;
+            background-color: #f9f9f9;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 8px;
+        }
+
+        /* Result box styling */
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .success {
+            border: 2px solid #4CAF50;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .error {
+            border: 2px solid #f44336;
+            background-color: #fdecea;
+            color: #c62828;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Simple Calculator</h1>
+
+<div class="calculator">
+
+    <form action="/api/calculate" method="post">
+
+        <label>Number 1</label>
+        <input type="number" name="num1" th:value="${num1}" required>
+
+        <label>Number 2</label>
+        <input type="number" name="num2" th:value="${num2}" required>
+
+        <label>Operation</label>
+        <select name="operation" required>
+            <option value="">-- Select Operation --</option>
+            <option value="add" th:selected="${operation == 'add'}">Add</option>
+            <option value="sub" th:selected="${operation == 'sub'}">Subtract</option>
+            <option value="mul" th:selected="${operation == 'mul'}">Multiply</option>
+            <option value="div" th:selected="${operation == 'div'}">Divide</option>
+        </select>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    <!-- RESULT BOX -->
+    <div th:if="${result != null}" class="result-box success">
+        Result: <span th:text="${result}"></span>
+    </div>
+
+    <!-- ERROR BOX -->
+    <div th:if="${error != null}" class="result-box error">
+        <span th:text="${error}"></span>
+    </div>
+
+</div>
+
+</body>
+</html>
